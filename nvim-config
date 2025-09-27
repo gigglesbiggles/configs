@@ -1,0 +1,90 @@
+set shiftwidth=2
+set tabstop=2
+set cinoptions=l1
+set expandtab
+set nowrap
+set textwidth=0
+set number
+set cursorline
+"set smartindent
+"set autoindent
+set clipboard=unnamedplus
+set guicursor=n-v-c-i:block
+"i:ver25
+set ff=unix
+set termguicolors
+set ruler
+set incsearch
+set hlsearch
+let c_no_curly_error = 1
+let c_functions = 1
+let c_ansi_typedefs = 1
+highlight LineNr ctermfg=gray guifg=#e2d353
+highlight CursorLineNr ctermfg=yellow guifg=#e2d353
+"highlight String guifg=#800000
+highlight String guifg=#922a9d
+highlight Function guifg=#eb988c
+"#7b3283
+"#be9765
+highlight Normal guibg=#000000
+highlight Normal guifg=#c6cad0
+highlight Number guifg=#008000
+"#9ade9a
+highlight Boolean guifg=#800080
+highlight PreProc guifg=#3255c1
+"highlight StorageClass guifg=#008000
+"highlight Repeat guifg=#008000
+highlight Conditional guifg=#008000
+highlight Typedef guifg=#008000
+highlight Keyword guifg=#008000
+highlight Structure guifg=#008000
+highlight cStructName guifg=#3c1273
+
+"inoremap ( ()<Esc>i
+"inoremap { {}<Esc>i
+"inoremap [ []<Esc>i
+
+augroup CustomTypeHighlight
+  autocmd!
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<u8\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<s8\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<u16\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<s16\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<u32\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<s32\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<u64\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<s64\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<f32\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<f64\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<b32\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<void\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<int8_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<uint8_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<int16_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<uint16_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<int32_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<uint32_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<int64_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<uint64_t\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<int\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<char\>')
+  autocmd FileType c,cpp call matchadd('CustomIntType', '\<unsigned\>')
+  autocmd ColorScheme * highlight CustomIntType guifg=#ffbf76 gui=bold
+  autocmd VimEnter * highlight CustomIntType guifg=#ffbf76 gui=bold
+augroup END
+
+augroup CustomMacroHighlight
+  autocmd!
+  autocmd FileType c,cpp call matchadd('CustomMacroHighlight', '\<function\>')
+  autocmd FileType c,cpp call matchadd('CustomMacroHighlight', '\<inline_function\>')
+  autocmd FileType c,cpp call matchadd('CustomMacroHighlight', '\<internal\>')
+  autocmd ColorScheme * highlight CustomMacroHighlight guifg=#489191" gui=bold
+  autocmd VimEnter * highlight CustomMacroHighlight guifg=#489191" gui=bold
+augroup END
+
+augroup CustomKeywordHighlight
+  autocmd!
+  autocmd FileType c,cpp call matchadd('CustomKeywordHighlight', '\<return\>')
+  autocmd ColorScheme * highlight CustomKeywordHighlight guifg=#008000" gui=bold
+  autocmd VimEnter * highlight CustomKeywordHighlight guifg=#008000" gui=bold
+augroup END
